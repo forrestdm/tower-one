@@ -1,0 +1,38 @@
+# Tower One
+
+A local demonstration of broadcast audio failover, based on work for WGXC community radio. Liquidsoap plays a network feed and switches to a backup if that feed disconnects or stays below the silence threshold. A Flask dashboard shows the selected source and plays the output stream.
+
+## Run the bench
+
+Use Python 3 and Liquidsoap with FFmpeg and libmp3lame support. The bench was built with Liquidsoap 2.4.7. It uses generated tones and binds to localhost.
+
+In the repository root, start the program feed in one terminal:
+
+```sh
+liquidsoap liquidsoap/origin.liq
+```
+
+In a second terminal, start the failover engine:
+
+```sh
+liquidsoap liquidsoap/tower.liq
+```
+
+In a third terminal, start the dashboard:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m flask --app app/dashboard.py run --host 127.0.0.1 --port 8080
+```
+
+Open http://127.0.0.1:8080 and press play. Once the program feed is buffered, the dashboard shows **program** and the stream plays a 440 Hz tone.
+
+## Check failover and recovery
+
+1. Stop the program feed with Ctrl+C in the first terminal. Once the input buffer drains, the dashboard shows **backup** and the stream plays an 880 Hz tone.
+2. Restart the program feed in that terminal. The dashboard returns to **program** after the feed reconnects and buffers. The output returns to 440 Hz.
+
+The engine prioritizes the upstream source through Liquidsoap's `fallback` operator. The upstream passes through `blank.strip`, which makes a connected feed ineligible after five seconds below −65 dBFS. Choose a silence window for your programming before adapting this bench. Short windows can interrupt intentional silence.
+
+I used AI tools to help develop and document this project.

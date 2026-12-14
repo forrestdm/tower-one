@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tower One bench</title>
+</head>
+<body>
+  <main>
+    <h1>Tower One bench</h1>
+    <p>Active source <strong id="source">Checking</strong></p>
+    <audio controls src="http://127.0.0.1:8010/monitor.mp3"></audio>
+  </main>
+  <script>
+    const source = document.getElementById('source');
+    async function updateSource() {
+      try {
+        const response = await fetch('/api/status');
+        source.textContent = (await response.json()).source;
+      } catch {
+        source.textContent = 'unavailable';
+      }
+      setTimeout(updateSource, 1000);
+    }
+    updateSource();
+  </script>
+</body>
+</html>
