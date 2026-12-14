@@ -2,6 +2,12 @@
 
 A local demonstration of broadcast audio failover, based on work for WGXC community radio. Liquidsoap plays a network feed and switches to a backup if that feed disconnects or stays below the silence threshold. The Flask operator dashboard includes source switching, mixer controls, a media library, and a monitor player.
 
+## Emergency fallback player
+
+![Winamp-style emergency fallback player with transport controls, a three-track sample queue, and repeat enabled](docs/emergency-fallback-player.png)
+
+Open **Edit Playlist** under **Source Control** to view the player. The screenshot uses sample track names.
+
 ## Run the bench
 
 Use Python 3 and Liquidsoap with FFmpeg and libmp3lame support. The bench was built with Liquidsoap 2.4.7. It uses generated tones and binds to localhost.
