@@ -1,6 +1,6 @@
 # Tower One
 
-This is a LiquidSoap dashboard orginally built for non-technical community radio staff. LiquidSoap functions as an Icecast decoder and switches to a backup if the box disconnects from the stream or stays below the silence threshold. The Flask app dashboard allows for GUI switching between the primary audio feed to the Broadcast tower and a redunacy backup through a hardware fallback switch and a related python script. The app also contains basic mixer controls, crossfading, a fallback media library based on Winamp, and a monitor player.
+This is a LiquidSoap dashboard orginally built for non-technical community radio staff. LiquidSoap runs on a early 2010s Mac Mini repurposesed as Debian server, and functions as an Icecast decoder and switches to a backup if the box disconnects from the stream or stays below the silence threshold. The Flask app dashboard allows for GUI switching between the primary audio feed to the Broadcast tower and a redunacy backup through a hardware fallback switch and a related python script. The app also contains basic mixer controls, crossfading, a fallback media library based on Winamp, and a monitor player.
 
 ## Tower One dashboard
 
