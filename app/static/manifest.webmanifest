@@ -1,7 +1,7 @@
 {
   "name": "Tower Fallback Control",
   "short_name": "Tower",
-  "description": "Tower One broadcast fallback — manual stream correction.",
+  "description": "WGXC emergency FM fallback — manual stream correction.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

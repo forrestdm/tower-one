@@ -1566,7 +1566,7 @@ def streams():
             if res: return round(float(res[0]['value'][1]), 1)
         except: pass
         return None
-    return jsonify({'automation': lufs('automation'), 'fmmonitor': lufs('fmmonitor')})
+    return jsonify({'automation': lufs('wgxc'), 'fmmonitor': lufs('fmmonitor')})
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=8080)

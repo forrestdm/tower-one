@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Tower One</title>
+    <title>WGXC Tower Fallback</title>
     <!-- PWA: installable shell (Android/Chrome "Install app") -->
     <link rel="manifest" href="/static/manifest.webmanifest">
     <meta name="theme-color" content="#1a1b26">
@@ -1075,9 +1075,9 @@
 
 <div class="page-layout">
 
-    <!-- ── LEFT: PROGRAM (automation stream) ── -->
+    <!-- ── LEFT: WGXC (automation stream) ── -->
     <div class="side-panel left">
-        <div class="side-label">PROGRAM</div>
+        <div class="side-label">WGXC</div>
 
         <svg class="lufs-gauge" viewBox="0 0 120 72">
             <path d="M10,66 A50,50 0 0,1 110,66" fill="none" stroke="#16161e" stroke-width="10" stroke-linecap="round"/>
@@ -1094,7 +1094,7 @@
 
         <a class="side-stream-link" href="{{ program_url }}" target="_blank">
             <div class="side-link-dot" id="dot-automation"></div>
-            program.mp3
+            wgxc.mp3
         </a>
     </div>
 
@@ -1253,7 +1253,7 @@
 
                 <!-- AUTOMATION -->
                 <div class="boombox boombox-automation">
-                    <span class="boombox-title">PROGRAM</span>
+                    <span class="boombox-title">WGXC</span>
                     <button class="src-power off" id="power-automation" onclick="toggleBus('automation')">⏻</button>
                     <span class="boombox-status off" id="boombox-status-automation">OFF</span>
                     <div class="boombox-fader-wrap">
@@ -1467,7 +1467,7 @@
         <!-- Mobile-only: surfaces the rail "Open Stream" links (rails are hidden
              on narrow screens). Fixed to the bottom for one-thumb reach. -->
         <nav class="mobile-quick-links">
-            <a class="side-open-link violet" href="{{ program_url }}" target="_blank">▶ PROGRAM</a>
+            <a class="side-open-link violet" href="{{ program_url }}" target="_blank">▶ WGXC</a>
             <a class="side-open-link teal"   href="{{ monitor_url }}" target="_blank">▶ FM Monitor</a>
         </nav>
 
@@ -1499,7 +1499,7 @@
 </div><!-- end .page-layout -->
 
 <footer>
-    <span>tower-one</span>
+    <span>wgxc-tower-fallback</span>
     <span>tower-one</span>
 </footer>
 
@@ -2819,7 +2819,7 @@
 
     function sourceLabel(src) {
         if (src === 'emergency') return 'LOCAL AUDIO';
-        if (src === 'automation') return 'PROGRAM';
+        if (src === 'automation') return 'WGXC';
         if (src === 'live') return 'LIVE';
         return src ? src.toUpperCase() : '–';
     }
@@ -2899,7 +2899,7 @@
                 } else if (data.meta) {
                     nowText = data.meta;
                 } else if (src === 'automation') {
-                    nowText = 'PROGRAM Stream';
+                    nowText = 'WGXC Stream';
                 } else if (src === 'live' && data.stream_label && data.stream_label !== 'NONE') {
                     nowText = data.stream_label;
                 }
@@ -3401,7 +3401,7 @@
             holder && holder.since ? `since ${fmtAgo(holder.since)}` : '';
         const c = document.getElementById('lock-contact');
         if (holder && holder.email) {
-            const subj = encodeURIComponent('PROGRAM Tower — can I take over the crossfader app?');
+            const subj = encodeURIComponent('WGXC Tower — can I take over the crossfader app?');
             c.href = `mailto:${holder.email}?subject=${subj}`;
             c.textContent = `CONTACT ${String(name).toUpperCase()}`;
             c.style.display = 'block';
