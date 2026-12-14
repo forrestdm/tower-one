@@ -12,30 +12,39 @@ A local demonstration of broadcast audio failover, based on work for WGXC commun
 
 Open **Edit Playlist** under **Source Control** to view the player. The screenshot uses sample track names.
 
-## Run local 
+## Run Tower One locally
 
-Requirements: 
-- Python 3 with venv and pip
-- Flask 3.1 or later, installed from requirements.txt
-- Liquidsoap with FFmpeg and libmp3lame support 
+### Requirements
+
+- Python 3 with `venv` and `pip`
+- Flask 3.1 or later (installed from `requirements.txt`)
+- Liquidsoap with FFmpeg MP3 encoding support (tested with 2.4.7)
 - A web browser
-  
-macOS (Homebrew)
+
+### macOS (Homebrew)
 
 ```sh
 brew install python liquidsoap
 ```
 
-Linux (Debian or Ubuntu)
+### Linux (Debian or Ubuntu)
 
-Download the full Liquidsoap 2.4.7 .deb for your distro and architecture from the Liquidsoap release page. Run these commands from the download directory, substituting the actual filename:
+Download the full `.deb` for your distribution and architecture from the [Liquidsoap 2.4.7 release](https://github.com/savonet/liquidsoap/releases/tag/v2.4.7). The package includes FFmpeg. From the download directory, replace `liquidsoap-package.deb` with the downloaded filename.
+
+```sh
 sudo apt update
 sudo apt install python3 python3-venv ./liquidsoap-package.deb
-The upstream .deb bundles FFmpeg with codec support. Liquidsoap installation guide
+```
 
-Both platforms (from the Tower One repo)
+### Set up Python and start the services
+
+From the Tower One repository root, install the Python dependencies.
+
+```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+```
+
 In the repository root, start the program feed in one terminal:
 
 ```sh
@@ -51,8 +60,6 @@ liquidsoap liquidsoap/tower.liq
 In a third terminal, start the dashboard:
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m flask --app app/app.py run --host 127.0.0.1 --port 8080
 ```
 
