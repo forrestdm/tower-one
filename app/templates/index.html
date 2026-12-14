@@ -1514,9 +1514,6 @@
 
     const monitorUrl = {{ monitor_url | tojson }};
     const _isDemo = !{{ hardware_enabled | tojson }};
-    if (_isDemo) {
-        document.getElementById('header-title').textContent = 'CROSSFADER ⚡ DEMO';
-    }
 
     // ── Bus state cache (updated by updateStatus) ──
     const _bus = { automation: 0.0, live: 0.0, emergency: 0.0 };
