@@ -1,6 +1,6 @@
 # Tower One
 
-A local demonstration of broadcast audio failover, based on work for WGXC community radio. Liquidsoap plays a network feed and switches to a backup if that feed disconnects or stays below the silence threshold. A Flask dashboard shows the selected source and plays the output stream.
+A local demonstration of broadcast audio failover, based on work for WGXC community radio. Liquidsoap plays a network feed and switches to a backup if that feed disconnects or stays below the silence threshold. The Flask operator dashboard includes source switching, mixer controls, a media library, and a monitor player.
 
 ## Run the bench
 
@@ -23,16 +23,19 @@ In a third terminal, start the dashboard:
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m flask --app app/dashboard.py run --host 127.0.0.1 --port 8080
+.venv/bin/python -m flask --app app/app.py run --host 127.0.0.1 --port 8080
 ```
 
 Open http://127.0.0.1:8080 and press play. Once the program feed is buffered, the dashboard shows **program** and the stream plays a 440 Hz tone.
 
 ## Check failover and recovery
 
-1. Stop the program feed with Ctrl+C in the first terminal. Once the input buffer drains, the dashboard shows **backup** and the stream plays an 880 Hz tone.
-2. Restart the program feed in that terminal. The dashboard returns to **program** after the feed reconnects and buffers. The output returns to 440 Hz.
+1. Stop the program feed with Ctrl+C in the first terminal. Once the input buffer drains, the dashboard shows its automatic fallback indicator and the stream plays an 880 Hz tone.
+2. Restart the program feed in that terminal. The fallback indicator clears after the feed reconnects and buffers. The output returns to 440 Hz.
 
 The engine prioritizes the upstream source through Liquidsoap's `fallback` operator. The upstream passes through `blank.strip`, which makes a connected feed ineligible after five seconds below −65 dBFS. Choose a silence window for your programming before adapting this bench. Short windows can interrupt intentional silence.
+
+The local bench uses browser monitoring and simulated A/B hardware controls. To add tracks, use the dashboard upload or copy audio into `.tower-data/music` and rescan the library. Optional stream and hardware endpoints can be set in the environment. Run from the repository root so Liquidsoap and Flask share the same data directory. Keep the bench bound to localhost.
+
 
 I used AI tools to help develop and document this project.
