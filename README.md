@@ -2,6 +2,10 @@
 
 A local demonstration of broadcast audio failover, based on work for WGXC community radio. Liquidsoap plays a network feed and switches to a backup if that feed disconnects or stays below the silence threshold. The Flask operator dashboard includes source switching, mixer controls, a media library, and a monitor player.
 
+## Tower One dashboard
+
+![Tower One dashboard showing on-air monitoring, A/B failover, source controls, and the mixer](docs/tower-one-dashboard.png)
+
 ## Emergency fallback player
 
 ![Winamp-style emergency fallback player with transport controls, a three-track sample queue, and repeat enabled](docs/emergency-fallback-player.png)
