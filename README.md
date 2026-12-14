@@ -12,10 +12,30 @@ A local demonstration of broadcast audio failover, based on work for WGXC commun
 
 Open **Edit Playlist** under **Source Control** to view the player. The screenshot uses sample track names.
 
-## Run the bench
+## Run local 
 
-Use Python 3 and Liquidsoap with FFmpeg and libmp3lame support. The bench was built with Liquidsoap 2.4.7. It uses generated tones and binds to localhost.
+Requirements: 
+- Python 3 with venv and pip
+- Flask 3.1 or later, installed from requirements.txt
+- Liquidsoap with FFmpeg and libmp3lame support 
+- A web browser
+  
+macOS (Homebrew)
 
+```sh
+brew install python liquidsoap
+```
+
+Linux (Debian or Ubuntu)
+
+Download the full Liquidsoap 2.4.7 .deb for your distro and architecture from the Liquidsoap release page. Run these commands from the download directory, substituting the actual filename:
+sudo apt update
+sudo apt install python3 python3-venv ./liquidsoap-package.deb
+The upstream .deb bundles FFmpeg with codec support. Liquidsoap installation guide
+
+Both platforms (from the Tower One repo)
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 In the repository root, start the program feed in one terminal:
 
 ```sh
